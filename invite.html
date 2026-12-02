@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Sanor – care circle invitation</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --primary: #2f5fd8; --primary-edge: #1e43a8; --text: #122440; --muted: #4d6185;
+      --bg: #eaf1ff; --card: #ffffff; --line: #e0e8f6;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Rounded', 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(#d7e7ff, #f8fbff 60%); color: var(--text); line-height: 1.5;
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px;
+    }
+    main { width: 100%; max-width: 440px; }
+    .card { background: var(--card); border-radius: 28px; padding: 28px 22px; box-shadow: 0 6px 18px rgba(41,79,161,.12); text-align: center; }
+    img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; }
+    h1 { font-size: 24px; line-height: 1.2; margin: 14px 0 8px; }
+    p { color: var(--muted); font-size: 16px; }
+    .code { margin: 18px 0 6px; font: 800 30px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .08em; background: var(--bg); border-radius: 16px; padding: 10px 14px; user-select: all; }
+    button, .store { font: inherit; font-weight: 800; border: 0; border-radius: 16px; padding: 14px 20px; cursor: pointer; width: 100%; display: block; text-decoration: none; }
+    button { background: var(--card); color: var(--primary); border: 2px solid #cbdaf5; margin-top: 10px; }
+    .store { background: var(--primary); color: #fff; box-shadow: 0 4px 0 var(--primary-edge); margin-top: 18px; }
+    ol { text-align: left; margin: 18px 0 0 20px; color: var(--muted); }
+    ol li { margin: 6px 0; }
+    .note { font-size: 13px; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="card">
+      <img src="/otter-hero.webp" alt="" />
+      <h1 id="title"></h1>
+      <p id="lead"></p>
+      <div class="code" id="code" hidden></div>
+      <button id="copy" type="button" hidden></button>
+      <a class="store" id="store" href="https://apps.apple.com/cz/app/sanor/id6766075127" rel="noopener"></a>
+      <ol id="steps"></ol>
+      <p class="note" id="note"></p>
+    </div>
+  </main>
+  <script>
+    // The code is read from the address in this browser only. Nothing on this page sends it anywhere.
+    var T = {
+      en: ['You are invited to a Sanor care circle', 'A relative wants you to follow their medication routine, only what they allow.', 'Copy code', 'Copied', 'Get Sanor', ['Install Sanor and sign in.', 'Open More → Family → “I have an invitation”.', 'Scan the QR code or enter the code above.'], 'The invitation works once and expires after 24 hours.'],
+      cs: ['Zvou vás do okruhu péče v Sanoru', 'Blízký chce, abyste mohli sledovat jeho užívání léků, jen to, co povolí.', 'Zkopírovat kód', 'Zkopírováno', 'Stáhnout Sanor', ['Nainstalujte Sanor a přihlaste se.', 'Otevřete Ještě → Rodina → „Mám pozvánku“.', 'Naskenujte QR kód nebo zadejte kód výše.'], 'Pozvánka platí jen jednou a vyprší za 24 hodin.'],
+      sk: ['Pozývajú vás do okruhu starostlivosti v Sanore', 'Blízky chce, aby ste mohli sledovať jeho užívanie liekov, len to, čo povolí.', 'Skopírovať kód', 'Skopírované', 'Stiahnuť Sanor', ['Nainštalujte Sanor a prihláste sa.', 'Otvorte Viac → Rodina → „Mám pozvánku“.', 'Naskenujte QR kód alebo zadajte kód vyššie.'], 'Pozvánka platí len raz a vyprší o 24 hodín.'],
+      de: ['Sie sind zu einem Sanor-Fürsorgekreis eingeladen', 'Ein Angehöriger möchte, dass Sie seine Medikamenteneinnahme begleiten, nur was er erlaubt.', 'Code kopieren', 'Kopiert', 'Sanor laden', ['Installieren Sie Sanor und melden Sie sich an.', 'Öffnen Sie Mehr → Familie → „Ich habe eine Einladung“.', 'Scannen Sie den QR-Code oder geben Sie den Code oben ein.'], 'Die Einladung gilt nur einmal und läuft nach 24 Stunden ab.'],
+      ru: ['Вас приглашают в круг заботы в Sanor', 'Близкий хочет, чтобы вы следили за приёмом его лекарств, только в рамках того, что он разрешит.', 'Скопировать код', 'Скопировано', 'Скачать Sanor', ['Установите Sanor и войдите.', 'Откройте Ещё → Семья → «У меня есть приглашение».', 'Отсканируйте QR-код или введите код выше.'], 'Приглашение действует один раз и истекает через 24 часа.'],
+      uk: ['Вас запрошують до кола турботи в Sanor', 'Близька людина хоче, щоб ви стежили за прийомом її ліків, лише в межах дозволеного.', 'Скопіювати код', 'Скопійовано', 'Завантажити Sanor', ['Встановіть Sanor і увійдіть.', 'Відкрийте Ще → Сім’я → «У мене є запрошення».', 'Скануйте QR-код або введіть код вище.'], 'Запрошення діє один раз і спливає за 24 години.'],
+      es: ['Te invitan a un círculo de cuidado en Sanor', 'Un familiar quiere que sigas su rutina de medicación, solo lo que permita.', 'Copiar código', 'Copiado', 'Descargar Sanor', ['Instala Sanor e inicia sesión.', 'Abre Más → Familia → «Tengo una invitación».', 'Escanea el código QR o introduce el código de arriba.'], 'La invitación sirve una sola vez y caduca en 24 horas.']
+    };
+    var lang = (navigator.language || 'en').slice(0, 2).toLowerCase();
+    var t = T[lang] || T.en;
+    document.documentElement.lang = T[lang] ? lang : 'en';
+    document.title = 'Sanor – ' + t[0];
+    document.getElementById('title').textContent = t[0];
+    document.getElementById('lead').textContent = t[1];
+    document.getElementById('store').textContent = t[4];
+    document.getElementById('note').textContent = t[6];
+    var steps = document.getElementById('steps');
+    t[5].forEach(function (s) { var li = document.createElement('li'); li.textContent = s; steps.appendChild(li); });
+
+    var raw = (location.pathname.split('/')[2] || '').toUpperCase().replace(/[^A-Z2-9]/g, '');
+    if (raw.length >= 8 && raw.length <= 16) {
+      var shown = raw.slice(0, Math.floor(raw.length / 2)) + '-' + raw.slice(Math.floor(raw.length / 2));
+      var codeEl = document.getElementById('code');
+      codeEl.textContent = shown; codeEl.hidden = false;
+      var copy = document.getElementById('copy');
+      copy.textContent = t[2]; copy.hidden = false;
+      copy.addEventListener('click', function () {
+        if (navigator.clipboard) navigator.clipboard.writeText(shown).then(function () { copy.textContent = t[3]; });
+      });
+    }
+  </script>
+</body>
+</html>
