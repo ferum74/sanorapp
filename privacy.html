@@ -29,7 +29,7 @@
 <div class="page-hero">
   <div class="wrap">
     <h1>Privacy Policy</h1>
-    <p class="meta">Last updated: October 30, 2026 &nbsp;·&nbsp; Effective: October 30, 2026</p>
+    <p class="meta">Last updated: December 5, 2026 &nbsp;·&nbsp; Effective: December 5, 2026</p>
     
   </div>
 </div>
@@ -37,8 +37,9 @@
 <main class="doc" id="main">
   <div class="intro-card">
     <strong>The short version.</strong> Your medications, doses, symptoms, mood notes and cycle entries stay on your phone (iPhone or Android).
-    Only your account and a small profile are stored online, so you can sign back in on a new phone. We do not show ads,
-    do not track you, do not use analytics or crash-reporting tools, and never sell data.
+    Only your account and a small profile are stored online, so you can sign back in on a new phone. The one exception is the optional
+    <strong>Family</strong> feature: if you switch it on and invite a relative, the parts you choose to share are copied to our online database so that
+    person can follow them (see section 2A2). We do not show ads, do not track you, do not use analytics or crash-reporting tools, and never sell data.
   </div>
 
   <section>
@@ -56,10 +57,20 @@
       <li>Records that you accepted the Terms, this Privacy Policy and the medical disclaimer, and your choices about notifications and Apple Health, each with a date.</li>
       <li>Technical account data: when the account was created and last signed in.</li>
     </ul>
-    <p><strong>B. Stored only on your phone</strong> (we do not receive it):</p>
+    <p><strong>A2. Family sharing (optional, only if you switch it on and invite someone).</strong> The "Family" section lets you invite relatives (for example an adult child) who can follow your medication intake. Nothing in this section is sent until you turn it on. Then the following is stored with Google Firebase (Cloud Firestore, European region), for as long as you keep sharing:</p>
+    <ul>
+      <li>Your medications (name, dose, schedule, icon and colours), the dose marks (taken or skipped and when), and, if you share it, how much of each medication is left. Medications you mark "Hide from family" are never sent.</li>
+      <li>Your preventive check-ups (what is due and when). If you choose to share health entries: symptom and mood entries <em>without</em> their notes. If you share the cycle section: only hormonal contraceptives and their intake, never your cycle diary.</li>
+      <li>Your first name and picture, the time zone of your phone and when the app last synced.</li>
+      <li>For each person you invite: their name, which sections you opened for them, how long to wait before a missed dose is reported, whether they may send you a reminder, and the status of the invitation. An invitation code is valid for 24 hours and works once.</li>
+      <li>The address of the phone (a push token) of every person in the circle, so that notifications can be delivered.</li>
+    </ul>
+    <p>Your relatives can read only the sections you opened for them, only after you confirmed them, and only while you do not pause or remove them. They cannot change your data. Photos of medication boxes and the notes you write on medications are never shared. Sanor widgets read a small summary that the app stores on your own phone and never send it anywhere.</p>
+    <p>With family sharing on, our servers (Google Cloud Functions in Europe) compare the dose marks with the schedule to send push notifications to the relatives you chose: a dose that was not marked after the delay you set, a medication that is running out, a check-up that is due, and a reminder that a relative sent you by tapping "Remind". These messages are delivered through Apple's push service or Google's. When you turn sharing off, remove the last relative, or delete your account, the shared data is deleted from our database (see section 6).</p>
+    <p><strong>B. Stored only on your phone</strong> (we do not receive it, unless you switched on family sharing as described above):</p>
     <ul>
       <li>Your medications (names, doses, schedules, start and end dates, icons), dose history and streaks.</li>
-      <li>Photos of medication boxes that you choose to attach.</li>
+      <li>Photos of medication boxes and short notes about a medication that you choose to add. They are never sent to anyone.</li>
       <li>Symptoms, mood entries and notes, and cycle tracking entries.</li>
       <li>Your supply of each medication (pack size and how much is left) and the reminders scheduled on your device.</li>
       <li>App settings, including how reminders repeat, snooze and whether medication names are shown in them, and your achievements.</li>
@@ -95,6 +106,7 @@
       <li><strong>Google Ireland Limited / Google LLC (Firebase Authentication and Cloud Firestore)</strong> stores the account and profile data described in 2A. The profile database is located in Europe. Google may process some data in the United States; this relies on the EU-US Data Privacy Framework and standard contractual clauses.</li>
       <li><strong>Google LLC (Google Play and Sign in with Google, Android)</strong> provides Google Play, Sign in with Google and Android features such as notifications, exact alarms for reminders and Health Connect. Google handles purchases and downloads under its own privacy policy. Android backups of your device made by Google may contain the app's data; they are controlled by you and Google.</li>
       <li><strong>Apple Distribution International Ltd. / Apple Inc.</strong> provides the App Store, Sign in with Apple, and iOS features such as notifications, Apple Health and iCloud device backups. Apple handles purchases and downloads under its own privacy policy. Backups of your device made by iCloud or a computer may contain the app's data; they are controlled by you and Apple.</li>
+      <li><strong>Google LLC (Firebase Cloud Messaging) and Apple (Apple Push Notification service)</strong> deliver the family notifications described in 2A2 to the phones of the people in your circle. A notification contains the first name you gave, the medication name (unless you chose to hide names) and the time; it is shown by the phone in its own language.</li>
       <li><strong>Hosting of this website</strong> (Vercel Inc.) may log technical data such as your IP address when you visit it. We do not use cookies or tracking on the website.</li>
     </ul>
     <p>We do not give your data to anyone else unless the law requires it.</p>
@@ -103,12 +115,12 @@
   <section>
     <h2><span class="icon">⏳</span> 6. How long we keep it, and deleting it</h2>
     <p>We keep your account and profile for as long as your account exists. You can delete everything yourself: <strong>Settings → Delete account</strong> in the app removes your profile from our database and your sign-in, and clears the app data on your device. Deleting the app alone removes the data on the device but not your online account. If you cannot open the app, you can ask us to delete your account and data: see <a href="delete-account.html">how to delete your account</a>.</p>
-    <p>Technical copies in Google's systems are removed within the periods stated in Google's documentation (generally within about 180 days).</p>
+    <p>If you use family sharing, everything it stores is removed when you turn the sharing off or remove the last relative, and also when you delete your account (the deletion runs on our server and covers your shared data, your circle, your invitations, your phone addresses and your place in other people's circles). A relative who leaves a circle or deletes their account is removed from it at once. Technical copies in Google's systems are removed within the periods stated in Google's documentation (generally within about 180 days).</p>
   </section>
 
   <section>
     <h2><span class="icon">🔐</span> 7. Security</h2>
-    <p>Data on your device is protected by iOS or Android (device passcode and file protection). Online data is transmitted over encrypted connections and protected by Google's infrastructure and access rules that let each signed-in user read and write only their own profile. No system is perfectly secure; please also protect your device with a passcode and keep iOS or Android updated.</p>
+    <p>Data on your device is protected by iOS or Android (device passcode and file protection). Online data is transmitted over encrypted connections and protected by Google's infrastructure and access rules that let each signed-in user read and write only their own profile, and let a relative read a family circle only for the sections its owner opened for that person. No system is perfectly secure; please also protect your device with a passcode and keep iOS or Android updated.</p>
   </section>
 
   <section>
